@@ -12,15 +12,29 @@ TODO
 TODO
 
 ## Beaglebone ARM
-TODO
+
+### Ubuntu ARM 12.04
+L'installation du ROS s'est déroulée sans problème.
+
+Cependant il manque des paquets Ubuntu (l'interpréteur LISP) pour pouvoir installer les programmes liés au Turtlebot et à la base Kobuki.
+Les paquets manquants n'étant pas disponible dans les dépôts de Ubuntu, il aurait fallu les compiler soi même (et se débrouiller mieux que les packageurs de Canonical), ce qui était impossible dans les temps imposés.
+
+Peut être qu'une version plus récente de Ubuntu aurait mis à disposition ces paquets, mais cela imposait de changer de version de ROS (vers Indigo).
+
+### Angstrom + Beagle-ROS
+Ici aussi l'installation de ROS s'est déroulée sans problèmes en suivant les instructions du [README](https://github.com/vmayoral/beagle-ros#getting-roscore-running).
+
+Le problème ici est que l'installation de ROS est assez "exotique" et très minimale. (ex: le script à sourcer est `/usr/local/share/ros-scripts/env.zsh` au lieu de `/opt/ros/hydro/setup.zsh` TODO Check)
+Le `roscore` se lance sans problèmes mais les outils tels que `rosdep` ne sont pas disponibles, ce qui pose des difficultés pour l'installation des programmes du Turtlebot.
+
+Après avoir compilé rosdep depuis ses sources, il s'est avéré que celui ci ne reconnaissait pas la distribution et ne savait pas où placer les fichiers installés, ni où trouver les fichiers de conf de ROS, ni quels versions de packages télécharger.
 
 ## PC x86
-TODO
+Installation très rapide sans problèmes de ROS et des programmes liés au Turtlebot (~1h30, téléchargements compris) sur un Ubuntu 12.04 64bit.
 
 -----------------------------------------------------------------------------
 
-# Nodes
-TODO
+# ROS Nodes
 
 ## `itb_main`
 TODO
