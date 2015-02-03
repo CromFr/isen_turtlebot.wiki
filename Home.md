@@ -17,7 +17,7 @@ TODO
 L'installation de ROS s'est déroulée sans problèmes.
 
 Cependant il manque des paquets Ubuntu (notamment l'interpréteur LISP) pour pouvoir installer les programmes liés au Turtlebot et à la base Kobuki.
-Les paquets manquants n'étant pas disponible dans les dépôts de Ubuntu ni sur des ppa communautaires, il aurait fallu les compiler soi même (et se débrouiller mieux que les packageurs de Canonical), ce qui était impossible dans les temps imposés.
+Les paquets manquants n'étant pas disponibles dans les dépôts de Ubuntu ni sur des ppa communautaires, il aurait fallu les compiler soi même (et se débrouiller mieux que les packageurs de Canonical), ce qui était impossible dans les temps imposés.
 
 Peut être qu'une version plus récente de Ubuntu aurait mis à disposition ces paquets, mais cela imposait de changer de version de ROS (vers Indigo).
 
@@ -79,13 +79,13 @@ Fonctions de traitement des événements.
 TODO
 
 ### buttonCallback
-TODO
+La fonction buttonCallback fournit un évènement d'appui sur bouton, un message est généré à chaque fois lors de l'appui ou le relachement d'un bouton.
 
 ### cliffCallback
-TODO
+La fonction cliffCallback fournit un évènement de détection de chute, un message est généré à chaque fois qu'un des capteurs de détection de chute s'active ou se désactive.
 
 ### bumperCallback
-TODO
+La fonction bumperCallback fournit un évènement de heurt, un message est généré à chaque fois lors de l'appui ou le relachement d'un bumper (pare-choc du robot).
 
 ### imgCallback
 
