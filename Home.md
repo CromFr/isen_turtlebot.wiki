@@ -14,23 +14,25 @@ TODO
 ## Beaglebone ARM
 
 ### Ubuntu ARM 12.04
-L'installation du ROS s'est déroulée sans problème.
+L'installation de ROS s'est déroulée sans problèmes.
 
-Cependant il manque des paquets Ubuntu (l'interpréteur LISP) pour pouvoir installer les programmes liés au Turtlebot et à la base Kobuki.
-Les paquets manquants n'étant pas disponible dans les dépôts de Ubuntu, il aurait fallu les compiler soi même (et se débrouiller mieux que les packageurs de Canonical), ce qui était impossible dans les temps imposés.
+Cependant il manque des paquets Ubuntu (notamment l'interpréteur LISP) pour pouvoir installer les programmes liés au Turtlebot et à la base Kobuki.
+Les paquets manquants n'étant pas disponible dans les dépôts de Ubuntu ni sur des ppa communautaires, il aurait fallu les compiler soi même (et se débrouiller mieux que les packageurs de Canonical), ce qui était impossible dans les temps imposés.
 
 Peut être qu'une version plus récente de Ubuntu aurait mis à disposition ces paquets, mais cela imposait de changer de version de ROS (vers Indigo).
 
 ### Angstrom + Beagle-ROS
 Ici aussi l'installation de ROS s'est déroulée sans problèmes en suivant les instructions du [README](https://github.com/vmayoral/beagle-ros#getting-roscore-running).
 
-Le problème ici est que l'installation de ROS est assez "exotique" et très minimale. (ex: le script à sourcer est `/usr/local/share/ros-scripts/env.zsh` au lieu de `/opt/ros/hydro/setup.zsh` TODO Check)
+Le problème est que l'installation de ROS est assez "exotique" et très minimale (ex: le script à sourcer est `/usr/local/share/ros-scripts/env.zsh` au lieu de `/opt/ros/hydro/setup.zsh` TODO Check).
 Le `roscore` se lance sans problèmes mais les outils tels que `rosdep` ne sont pas disponibles, ce qui pose des difficultés pour l'installation des programmes du Turtlebot.
 
-Après avoir compilé rosdep depuis ses sources, il s'est avéré que celui ci ne reconnaissait pas la distribution et ne savait pas où placer les fichiers installés, ni où trouver les fichiers de conf de ROS, ni quels versions de packages télécharger.
+Après avoir compilé et installé rosdep depuis ses sources, il s'est avéré que celui ci ne reconnaissait pas la distribution utilisée et ne sait pas où placer les fichiers installés, ni où trouver les fichiers de conf de ROS, ni quels versions de packages télécharger.
 
-## PC x86
-Installation très rapide sans problèmes de ROS et des programmes liés au Turtlebot (~1h30, téléchargements compris) sur un Ubuntu 12.04 64bit.
+## PC x86-64
+Installation très rapide et sans problèmes de ROS et des programmes liés au Turtlebot (~1h30, téléchargements compris) sur un Ubuntu 12.04 64bit.
+
+Une carte basée sur un processeur d'architecture x86-64 type Edison ou Galileo pourrait remplacer le Beaglebone Black car ils utilisent les mêmes packages que le PC utilisé dans notre cas.
 
 -----------------------------------------------------------------------------
 
@@ -40,7 +42,18 @@ Installation très rapide sans problèmes de ROS et des programmes liés au Turt
 TODO
 
 ## `itb_shellcmd`
-TODO
+Ce node est installé sur le Turtlebot et se comporte uniquement comme un listener: Lorsqu'il reçoit une chaîne de caractères, il l’exécute dans le shell par défaut.
+
+Il sert par exemple à jouer des sons sur le turtlebot, ou à le faire parler:
+```bash
+# Jouer un fichier son
+play ~/hey.ogg
+
+# Parler
+echo "Hello world" | espeak
+```
+
+
 -----------------------------------------------------------------------------
 
 # Structure programme
