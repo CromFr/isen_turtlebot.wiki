@@ -4,7 +4,12 @@
 -----------------------------------------------------------------------------
 
 # But
-TODO
+Le but du projet Turtlebot est de se familiariser avec un middleware, en l'occurrence ROS (Robot Operating System). En travaillant avec une base de développement Kobuki, qui intègre déjà de nombreuses classes pour agir sur les entrées et sorties du robot, il a été possible de développer un programme fonctionnel en une quinzaine d'heures, chose qui n'aurait pas été possible s'il avait fallu partir de rien. Il a aussi été possible de découvrir la vaste communauté autour de ROS, qui permet de résoudre rapidement les problèmes qui peuvent être rencontrées en cours de développement.
+
+# Choix de la mission du robot
+Il a été décidé de réaliser un turtlebot communicatif, avec comme mission principale d’acquérir un cercle à l'aide de sa caméra kinect et de le suivre en tournant si nécessaire.
+D'autres options lui ont aussi étés ajoutées, comme la surveillance de sa propre sécurité : En cas de détection d'un vide devant lui ou d'une rencontre avec un mur ou un pied de chaise, le robot arrête sa mission principale pour se mettre à l'abri, souvent en reculant.
+L'objectif étant la découverte de ce Turtlebot, des fonctions rigolotes lui ont été programmées, comme sa capacité à commenter tout ce qui lui arrive de manière originale, et avec la voix de GLaDOS du jeu-vidéo Portal.
 
 -----------------------------------------------------------------------------
 
@@ -39,7 +44,7 @@ Une carte basée sur un processeur d'architecture x86-64 type Edison ou Galileo 
 # ROS Nodes
 
 ## `itb_main`
-TODO
+`itb_main` est le listener qui va permettre au robot d'effectuer sa mission. Il est composée d'une classe de contrôle, qui contient toutes les fonctions et variables nécessaires au traitement de base de la mission, de diverses fonctions traitant les callbacks auxquels le programme a souscrit, d'une fonction de traitement approfondi de l'image reçue par la kinect pour détecter la cible, ainsi que d'un point d'entrée, qui veille à lancer les fonctions dans le bon ordre.
 
 ## `itb_shellcmd`
 Ce node est installé sur le Turtlebot et se comporte uniquement comme un listener: Lorsqu'il reçoit une chaîne de caractères, il l’exécute dans le shell par défaut.
@@ -56,7 +61,7 @@ echo "Hello world" | espeak
 
 -----------------------------------------------------------------------------
 
-# Structure programme
+# Structure du programme
 TODO
 
 ----------------------------------------------
@@ -70,7 +75,23 @@ TODO
 ----------------------------------------------
 ## `main()`
 
-TODO
+La fonction main() est le point d'entrée du programme. Elle commence par une phase d'initialisation, avec souscription aux capteurs (Bumper, Boutons, Cliff et la caméra RGB de la kinect) : 
+``` cpp
+// Subscribe to sensors
+sub_bumper = node->subscribe("/mobile_base/events/bumper", 1000, bumperCallback); // Topic bumper
+sub_button = node->subscribe("/mobile_base/events/button", 1000, buttonCallback); // Topic button
+sub_cliff = node->subscribe("/mobile_base/events/cliff", 1000, cliffCallback); // Topic cliff
+sub_img = node->subscribe("/camera/rgb/image_color", 1, imgCallback); // Topic Kinect RGB camera stream
+```
+et publications (Vitesse, Leds et le shell local) : 
+``` cpp
+// Publish variables
+pub_velocity = node->advertise<geometry_msgs::Twist>("/mobile_base/commands/velocity", 1000); // Topic speed
+pub_led1 = node->advertise<kobuki_msgs::Led>("/mobile_base/commands/led1", 1000); // Topic led1
+pub_led2 = node->advertise<kobuki_msgs::Led>("/mobile_base/commands/led2", 1000); // Topic led2
+pub_shellcmd = node->advertise<std_msgs::String>("itb_shellcmd_topic", 1000); // Topic to send command directly into the robot's shell
+```
+Un controlleur est ensuite créé, puis le processus de traitement avec capture des images est lancé, en boucle car c'est un programme temps réel.
 
 ----------------------------------------------
 ## xxxCallback
@@ -138,4 +159,6 @@ La position détectée de la cible est ensuite envoyée au Controller sous forme
 
 # Résultats
 
-TODO
+Lors de la démonstration, le robot a globalement fonctionné comme attendu, détectant la cible via la kinect, essayant de la suivre en tournant si nécessaire, mais sans oublier sa propre sécurité (marche arrière en cas de gouffre ou de rencontre avec un mur). Il a (beaucoup) communiqué avec l'auditoire, précisant bien ce qui lui arrivait en permanence.
+
+Un axe de développement est la détection des cercles, car elle n'était pas encore parfaite. Le Turtlebot avait tendance a mal détecter la cible, et générait même parfois des faux-positifs. Cependant il s'en est plutôt bien sorti, comparé aux délais alloués pour le projet
