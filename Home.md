@@ -14,7 +14,6 @@ L'objectif étant la découverte de ce Turtlebot, des fonctions rigolotes lui on
 -----------------------------------------------------------------------------
 
 # Installation ROS
-TODO
 
 ## Beaglebone ARM
 
@@ -29,7 +28,7 @@ Peut être qu'une version plus récente de Ubuntu aurait mis à disposition ces 
 ### Angstrom + Beagle-ROS
 Ici aussi l'installation de ROS s'est déroulée sans problèmes en suivant les instructions du [README](https://github.com/vmayoral/beagle-ros#getting-roscore-running).
 
-Le problème est que l'installation de ROS est assez "exotique" et très minimale (ex: le script à sourcer est `/usr/local/share/ros-scripts/env.zsh` au lieu de `/opt/ros/hydro/setup.zsh` TODO Check).
+Le problème est que l'installation de ROS est assez "exotique" et très minimale (ex: le script à sourcer est `/usr/local/share/ros-scripts/env.zsh` au lieu de `/opt/ros/hydro/setup.zsh`).
 Le `roscore` se lance sans problèmes mais les outils tels que `rosdep` ne sont pas disponibles, ce qui pose des difficultés pour l'installation des programmes du Turtlebot.
 
 Après avoir compilé et installé rosdep depuis ses sources, il s'est avéré que celui ci ne reconnaissait pas la distribution utilisée et ne sait pas où placer les fichiers installés, ni où trouver les fichiers de conf de ROS, ni quels versions de packages télécharger.
@@ -62,15 +61,13 @@ echo "Hello world" | espeak
 -----------------------------------------------------------------------------
 
 # Structure du programme
-TODO
 
 ----------------------------------------------
 ## Classe `Controller`
 
-C'est le centre de décision du turtlebot.
+C'est le centre de décision du Turtlebot.
 Elle fournit également certaines fonctions pratiques pour faire parler le bot.
-
-TODO
+La classe contient également l'état de chaque capteur, qui sont mis à jour grâce aux fonctions callback décrites ci dessous.
 
 ----------------------------------------------
 ## `main()`
@@ -96,8 +93,8 @@ Un controlleur est ensuite créé, puis le processus de traitement avec capture 
 ----------------------------------------------
 ## xxxCallback
 
-Fonctions de traitement des événements.
-TODO
+Fonctions de traitement des événements du Turtlebot.
+Elles sont appelées car le node a souscrit aux événements générés par la base Kobuki et la Kinect.
 
 ### buttonCallback
 La fonction buttonCallback fournit un évènement d'appui sur bouton, un message est généré à chaque fois lors de l'appui ou le relachement d'un bouton.
